@@ -91,54 +91,178 @@ body.cursor-click #cursor-dot {
   width: 24px; height: 24px;
 }
 
+
 /* ══════════════════════════════════════
-   LOADER
+   LOADER — ADVANCED GSAP CINEMATIC
 ══════════════════════════════════════ */
 #loader {
   position: fixed; inset: 0;
-  background: var(--black);
+  background: #06050d;
   z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  transition: opacity 0.6s var(--ease), visibility 0.6s;
-}
-
-#loader.out { opacity: 0; visibility: hidden; }
-
-.loader-content { text-align: center; }
-
-.loader-logo-svg {
-  width: 260px; height: 60px;
-  margin: 0 auto 24px;
-  overflow: visible;
-}
-
-.loader-text-svg {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
-  font-weight: 300;
-  letter-spacing: 0.25em;
-  fill: var(--cream);
-}
-
-.loader-line {
-  width: 200px; height: 1px;
-  background: var(--border);
-  margin: 0 auto;
   overflow: hidden;
 }
 
-.loader-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--gold), var(--gold-l));
-  width: 0%;
-  box-shadow: 0 0 10px var(--gold);
-  animation: fill-bar 1.4s var(--ease) forwards;
+/* Geometric grid background */
+.loader-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,166,60,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,166,60,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0;
+  transform: perspective(800px) rotateX(12deg) scale(1.4);
+  transform-origin: center bottom;
 }
 
-@keyframes fill-bar { to { width: 100%; } }
+/* Particle canvas */
+#loader-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* Cinematic letterbox bars */
+.loader-bar {
+  position: absolute;
+  left: 0; right: 0;
+  background: #000;
+  z-index: 2;
+  height: 80px;
+}
+.loader-bar-top    { top: 0; transform: translateY(-100%); }
+.loader-bar-bottom { bottom: 0; transform: translateY(100%); }
+
+/* Ornamental rotating rings */
+.loader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(201,166,60,0.15);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+}
+.loader-ring-1 { width: 340px; height: 340px; border-style: dashed; }
+.loader-ring-2 { width: 480px; height: 480px; }
+.loader-ring-3 { width: 640px; height: 640px; border-color: rgba(201,166,60,0.07); border-style: dashed; }
+
+/* Content wrapper */
+.loader-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Decorative expanding lines */
+.loader-deco-line {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 16px 0;
+}
+
+/* Ornamental SVG symbol */
+.loader-ornament {
+  width: 60px; height: 60px;
+  opacity: 0;
+  transform: scale(0) rotate(-45deg);
+  margin-bottom: 24px;
+  filter: drop-shadow(0 0 12px rgba(201,166,60,0.5));
+}
+
+/* Letter-by-letter title */
+.loader-title-wrap {
+  overflow: visible;
+  margin-bottom: 8px;
+}
+
+.loader-letters {
+  display: flex;
+  gap: 0.06em;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  color: var(--cream);
+}
+
+.loader-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(60px) rotateX(90deg);
+  transform-origin: bottom;
+  will-change: transform, opacity;
+}
+
+.loader-letter.space {
+  width: 0.5em;
+  transform: none;
+  opacity: 1;
+}
+
+/* Tagline */
+.loader-tagline {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(10px);
+  margin-top: 4px;
+  margin-bottom: 28px;
+}
+
+/* Progress bar */
+.loader-progress {
+  width: 160px;
+  height: 1px;
+  background: rgba(201,166,60,0.15);
+  overflow: hidden;
+  opacity: 0;
+}
+
+.loader-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-l));
+  box-shadow: 0 0 8px var(--gold);
+  transition: width 0.1s linear;
+}
+
+.loader-progress-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Curtain exit panels */
+.loader-curtain {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 0%;
+  background: #06050d;
+  z-index: 4;
+  pointer-events: none;
+}
+.loader-curtain-left  { left: 0; }
+.loader-curtain-right { right: 0; }
+
+/* ── active state: visible ── */
+#loader.out {
+  pointer-events: none;
+}
 
 /* ══════════════════════════════════════
    NAVIGATION
