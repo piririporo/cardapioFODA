@@ -103,79 +103,95 @@ function initLoader() {
   ];
   let prog = 0;
   let labelIdx = 0;
+  // Slower progress step
   const progInterval = setInterval(() => {
-    prog = Math.min(prog + (2 + Math.random() * 4), 100);
+    prog = Math.min(prog + (1 + Math.random() * 2), 100);
     if (bar) bar.style.width = prog + '%';
     if (label && prog > labelIdx * 33 && labelIdx < labels.length) {
       label.style.opacity = '0';
       setTimeout(() => {
         if (label) label.textContent = labels[labelIdx];
-        gsap.to(label, { opacity: 1, y: 0, duration: 0.4 });
-      }, 150);
+        gsap.to(label, { opacity: 1, y: 0, duration: 0.8 });
+      }, 250);
       labelIdx++;
     }
     if (prog >= 100) clearInterval(progInterval);
-  }, 60);
+  }, 100);
 
   // ─── MASTER TIMELINE ─────────────────────────────────────────────────────────
   const tl = gsap.timeline({ delay: 0.1 });
 
   // 1. Cinematic bars slide in
-  tl.to('.loader-bar-top',    { y: '0%',  duration: 0.6, ease: 'power3.out' }, 0)
-    .to('.loader-bar-bottom', { y: '0%',  duration: 0.6, ease: 'power3.out' }, 0)
-    // quickly retract bars to reveal content
-    .to('.loader-bar-top',    { y: '-100%', duration: 0.7, ease: 'power3.inOut' }, 0.5)
-    .to('.loader-bar-bottom', { y: '100%',  duration: 0.7, ease: 'power3.inOut' }, 0.5)
+  tl.to('.loader-bar-top',    { y: '0%',  duration: 1.0, ease: 'power3.out' }, 0)
+    .to('.loader-bar-bottom', { y: '0%',  duration: 1.0, ease: 'power3.out' }, 0)
+    // retract bars much slower to reveal content
+    .to('.loader-bar-top',    { y: '-100%', duration: 1.4, ease: 'power3.inOut' }, 1.0)
+    .to('.loader-bar-bottom', { y: '100%',  duration: 1.4, ease: 'power3.inOut' }, 1.0)
 
-    // 2. Grid fade in with perspective
-    .to('.loader-grid', { opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.3)
+    // 2. Grid fade in with perspective slower
+    .to('.loader-grid', { opacity: 1, duration: 2.0, ease: 'power2.out' }, 0.8)
 
-    // 3. Rings expand
-    .to('.loader-ring-1', { scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out' }, 0.4)
-    .to('.loader-ring-2', { scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out' }, 0.55)
-    .to('.loader-ring-3', { scale: 1, opacity: 1, duration: 1.6, ease: 'expo.out' }, 0.7)
+    // 3. Rings expand slower and in sequence
+    .to('.loader-ring-1', { scale: 1, opacity: 1, duration: 1.8, ease: 'expo.out' }, 1.2)
+    .to('.loader-ring-2', { scale: 1, opacity: 1, duration: 2.0, ease: 'expo.out' }, 1.4)
+    .to('.loader-ring-3', { scale: 1, opacity: 1, duration: 2.2, ease: 'expo.out' }, 1.6)
+    .to('.loader-ring-4', { scale: 1, opacity: 1, duration: 2.4, ease: 'expo.out' }, 1.8)
+    .to('.loader-ring-5', { scale: 1, opacity: 1, duration: 1.5, ease: 'back.out(1.5)' }, 2.0)
+    
+    // Geo shapes expand and rotate
+    .to('.loader-geo-1', { scale: 1, rotation: 135, opacity: 1, duration: 2.5, ease: 'expo.out' }, 1.5)
+    .to('.loader-geo-2', { scale: 1, rotation: -45, opacity: 1, duration: 2.8, ease: 'expo.out' }, 1.7)
 
-    // 4. Rings rotate continuously
-    .to('.loader-ring-1', { rotation: 360, duration: 20, ease: 'none', repeat: -1 }, 1.2)
-    .to('.loader-ring-3', { rotation: -360, duration: 35, ease: 'none', repeat: -1 }, 1.2)
+    // 4. Rings rotate continuously (Complex multi-layered spins)
+    .to('.loader-ring-1', { rotation: 360, duration: 25, ease: 'none', repeat: -1 }, 1.5)
+    .to('.loader-ring-2', { rotation: -180, duration: 30, ease: 'none', repeat: -1 }, 1.5)
+    .to('.loader-ring-3', { rotation: 360, duration: 40, ease: 'none', repeat: -1 }, 1.5)
+    .to('.loader-ring-4', { rotation: -360, duration: 60, ease: 'none', repeat: -1 }, 1.5)
+    
+    // Fast spinning inner rings
+    .to('.loader-ring-inner-a', { rotation: 360, duration: 4, ease: 'none', repeat: -1 }, 2.0)
+    .to('.loader-ring-inner-b', { rotation: -360, duration: 3, ease: 'none', repeat: -1 }, 2.0)
+    
+    // Geo shapes drift slowly
+    .to('.loader-geo-1', { rotation: "+=180", duration: 30, ease: 'none', repeat: -1 }, 4.0)
+    .to('.loader-geo-2', { rotation: "-=180", duration: 35, ease: 'none', repeat: -1 }, 4.5)
 
-    // 5. Ornament symbol
-    .to('.loader-ornament', { opacity: 1, scale: 1, rotation: 0, duration: 0.9, ease: 'back.out(1.7)' }, 0.6)
+    // 5. Ornament symbol (pops and spins)
+    .to('.loader-ornament', { opacity: 1, scale: 1.2, rotation: 360, duration: 1.5, ease: 'back.out(1.7)' }, 1.8)
+    .to('.loader-ornament', { scale: 1, duration: 0.5, ease: 'power2.out' }, 3.3)
+    .to('.loader-ornament', { rotation: "+=180", duration: 20, ease: 'none', repeat: -1 }, 3.8)
 
     // 6. Decorative top line
-    .to('.loader-deco-top', { width: '220px', duration: 0.7, ease: 'power3.out' }, 0.9)
+    .to('.loader-deco-top', { width: '280px', duration: 1.2, ease: 'power3.out' }, 2.2)
 
-    // 7. Letters stagger in
+    // 7. Letters stagger in slower
     .to('.loader-letter:not(.space)', {
       opacity: 1,
       y: 0,
       rotateX: 0,
-      duration: 0.7,
-      stagger: 0.05,
-      ease: 'back.out(1.6)'
-    }, 1.0)
+      duration: 1.0,
+      stagger: 0.1,
+      ease: 'back.out(1.4)'
+    }, 2.5)
 
     // 8. Tagline
-    .to('.loader-tagline', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 1.65)
+    .to('.loader-tagline', { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 3.5)
 
     // 9. Bottom deco line
-    .to('.loader-deco-bottom', { width: '220px', duration: 0.7, ease: 'power3.out' }, 1.8)
+    .to('.loader-deco-bottom', { width: '280px', duration: 1.2, ease: 'power3.out' }, 3.8)
 
     // 10. Progress bar + label appear
-    .to('.loader-progress', { opacity: 1, duration: 0.5 }, 1.9)
-    .to('.loader-progress-label', { opacity: 1, y: 0, duration: 0.5 }, 2.0)
+    .to('.loader-progress', { opacity: 1, duration: 0.8 }, 4.0)
+    .to('.loader-progress-label', { opacity: 1, y: 0, duration: 0.8 }, 4.2)
 
-    // 11. Gold glow pulse on letters
+    // 11. Gold glow pulse on letters, pulsing multiple times
     .to('.loader-letters', {
-      filter: 'drop-shadow(0 0 18px rgba(201,166,60,0.6))',
-      duration: 0.8, ease: 'power2.out'
-    }, 2.2)
-    .to('.loader-letters', {
-      filter: 'drop-shadow(0 0 4px rgba(201,166,60,0.2))',
-      duration: 0.8, ease: 'power2.in'
-    }, 3.0);
+      filter: 'drop-shadow(0 0 24px rgba(201,166,60,0.8))',
+      duration: 1.2, ease: 'power1.inOut',
+      yoyo: true, repeat: -1
+    }, 4.5);
 
-  // ─── EXIT SEQUENCE (after ~3.8s) ────────────────────────────────────────────
+  // ─── EXIT SEQUENCE (after ~7.0s) ────────────────────────────────────────────
   setTimeout(() => {
     cancelAnimationFrame(rafID);
 
@@ -186,13 +202,14 @@ function initLoader() {
       }
     });
 
+    // Expand geometric shapes massively before exit
+    exitTl.to('.loader-ring, .loader-geo', { scale: 5, opacity: 0, duration: 1.0, ease: 'power3.in' }, 0)
     // Curtains open from center
-    exitTl
-      .to('.loader-curtain-left',  { width: '51%', duration: 0.7, ease: 'power4.inOut' })
-      .to('.loader-curtain-right', { width: '51%', duration: 0.7, ease: 'power4.inOut' }, '<')
-      .to('#loader', { opacity: 0, duration: 0.3, ease: 'power2.in' }, '-=0.15');
+      .to('.loader-curtain-left',  { width: '51%', duration: 1.0, ease: 'power4.inOut' }, 0.2)
+      .to('.loader-curtain-right', { width: '51%', duration: 1.0, ease: 'power4.inOut' }, 0.2)
+      .to('#loader', { opacity: 0, duration: 0.5, ease: 'power2.in' }, 0.7);
 
-  }, 3800);
+  }, 7000);
 }
 
 // ═══════════════════════════════════

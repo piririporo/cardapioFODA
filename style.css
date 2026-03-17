@@ -148,6 +148,29 @@ body.cursor-click #cursor-dot {
 .loader-ring-1 { width: 340px; height: 340px; border-style: dashed; }
 .loader-ring-2 { width: 480px; height: 480px; }
 .loader-ring-3 { width: 640px; height: 640px; border-color: rgba(201,166,60,0.07); border-style: dashed; }
+.loader-ring-4 { width: 800px; height: 800px; border: 1px solid rgba(201,166,60,0.04); }
+.loader-ring-5 { width: 280px; height: 280px; border: none; }
+
+.loader-ring-inner {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(201,166,60,0.25);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+.loader-ring-inner-a { transform: rotate(0deg); }
+.loader-ring-inner-b { transform: rotate(180deg); width: 80%; height: 80%; top: 10%; left: 10%; border-color: rgba(201,166,60,0.4); border-left-color: transparent; border-top-color: transparent; }
+
+.loader-geo {
+  position: absolute;
+  width: 140px; height: 140px;
+  border: 1px solid rgba(201,166,60,0.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0) rotate(45deg);
+  pointer-events: none;
+}
+.loader-geo-1 { border-radius: 4px; }
+.loader-geo-2 { width: 200px; height: 200px; border-style: dashed; opacity: 0.5; border-radius: 4px; }
 
 /* Content wrapper */
 .loader-content {
