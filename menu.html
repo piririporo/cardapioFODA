@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio  Luiz Gusto</title>
+  <meta name="description" content="Explore o cardápio completo do Luiz Gusto. Entradas, pratos principais, sobremesas e harmonizações exclusivas." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="swup-progress-bar"></div>
+
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav-logo">LU<span>M</span>IRE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" id="nav-home">Início</a></li>
+      <li><a href="menu.html" class="active" id="nav-menu">Cardápio</a></li>
+      <li><a href="about.html" id="nav-about">Nossa História</a></li>
+      <li><a href="contact.html" class="nav-cta" id="nav-contact">Reservar Mesa</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main id="swup">
+    <div class="transition-fade">
+
+      <!-- Hero do Menu -->
+      <div class="menu-hero">
+        <div class="section-eyebrow"><span>Cardápio 2024</span></div>
+        <h1 class="section-title">Nossa <em>Seleção</em> Gastronômica</h1>
+        <p class="section-desc">Uma curadoria meticulosa de sabores que celebra o melhor da culinária contemporânea e da tradição clássica.</p>
+
+        <div class="menu-catéegories" id="menuCatéegories">
+          <button class="menu-cat-btn active" data-cat="all">Todos</button>
+          <button class="menu-cat-btn" data-cat="entradas">Entradas</button>
+          <button class="menu-cat-btn" data-cat="principais">Principais</button>
+          <button class="menu-cat-btn" data-cat="peixes">Peixes & Frutos do Mar</button>
+          <button class="menu-cat-btn" data-cat="sobremesas">Sobremesas</button>
+          <button class="menu-cat-btn" data-cat="bebidas">Bebidas</button>
+        </div>
+      </div>
+
+      <!-- Conteúdo do Menu -->
+      <div class="menu-content">
+
+        <!-- Entradas -->
+        <div class="menu-section" data-catéegory="entradas">
+          <div class="menu-section-title">
+            <h2>En<em>tradas</em></h2>
+            <div class="menu-section-line"></div>
+          </div>
+
+          <div class="menu-grid">
+            <div class="menu-item-card reveal">
+              <img src="assets/images/food2.png" alt="Bisque de Lagosta" class="menu-item-img" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-chef">Chef's Pick</span></div>
+                <h3 class="menu-item-name">Bisque de Lagosta com Caviar</h3>
+                <p class="menu-item-desc">Creme aveludado de lagosta fresca, caviar Beluga, creme fraîche e microervas da nossa horta.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 195</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-1">
+              <img src="assets/images/food1.png" alt="Carpaccio" class="menu-item-img" style="object-position: top" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-new">Novo</span></div>
+                <h3 class="menu-item-name">Carpaccio de Wagyu com Rúcula</h3>
+                <p class="menu-item-desc">Fatias finíssimas de wagyu, mix de rúcula selvagem, parmesão 36 meses e alcaparras fritas com azeite trufado.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 145</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-2">
+              <img src="assets/images/food3.png" alt="Foie Gras" class="menu-item-img" style="object-position: center" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-chef">Chef's Pick</span></div>
+                <h3 class="menu-item-name">Foie Gras Pochê ao Sauternes</h3>
+                <p class="menu-item-desc">Foie gras de pato pochê no vinho Sauternes, brioche tostado, geleia de figo e flor de sal.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 175</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pratos Principais -->
+        <div class="menu-section" data-catéegory="principais">
+          <div class="menu-section-title">
+            <h2>Pratos <em>Principais</em></h2>
+            <div class="menu-section-line"></div>
+          </div>
+
+          <div class="menu-grid">
+            <div class="menu-item-card reveal">
+              <img src="assets/images/food1.png" alt="Wagyu" class="menu-item-img" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-chef">Chef's Pick</span><span class="tag tag-spicy">Premium</span></div>
+                <h3 class="menu-item-name">Wagyu A5 com Trufas Negras</h3>
+                <p class="menu-item-desc">Carne wagyu grelhada ao ponto perfeito, trufas da Périgord, purê de batata trufado e redução de vinho tinto Bordeaux.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 420</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-1">
+              <img src="assets/images/food2.png" alt="Risotto" class="menu-item-img" style="object-position: center" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-veg">Vegetariano</span><span class="tag tag-new">Novo</span></div>
+                <h3 class="menu-item-name">Risotto de Porcini e Trufa Branca</h3>
+                <p class="menu-item-desc">Arroz arbóreo cremoso com cogumelos porcini secos, trufa branca de Alba ralada na hora e parmesão DOP.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 195</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-2">
+              <img src="assets/images/food3.png" alt="Pato" class="menu-item-img" style="object-position: top" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-chef">Chef's Pick</span></div>
+                <h3 class="menu-item-name">Confit de Pato com Laranja Sanguínea</h3>
+                <p class="menu-item-desc">Coxa de pato confit lentamente por 12 horas, purê de batata-doce defumada, molho de laranja sanguínea e tomilho.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 245</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peixes & Frutos do Mar -->
+        <div class="menu-section" data-catéegory="peixes">
+          <div class="menu-section-title">
+            <h2>Peixes & <em>Frutos do Mar</em></h2>
+            <div class="menu-section-line"></div>
+          </div>
+
+          <div class="menu-grid">
+            <div class="menu-item-card reveal">
+              <img src="assets/images/food2.png" alt="Robalo" class="menu-item-img" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-new">Novo</span></div>
+                <h3 class="menu-item-name">Robalo em Crosta de Pistache</h3>
+                <p class="menu-item-desc">Filé de robalo selvagem em crosta de pistache, velouté de ervilha, aspargos grelhados e manteiga de limão siciliano.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 185</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-1">
+              <img src="assets/images/food1.png" alt="Camarão" class="menu-item-img" style="object-position: bottom" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-spicy">Levemente Picante</span></div>
+                <h3 class="menu-item-name">Camarão Jumbo ao Miso e Gengibre</h3>
+                <p class="menu-item-desc">Camarão jumbo L1 grelhado com manteiga de miso, gengibre, cebolinha e arroz negro jasmim.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 210</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-2">
+              <img src="assets/images/food3.png" alt="Vieira" class="menu-item-img" style="object-position: center" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-chef">Chef's Pick</span></div>
+                <h3 class="menu-item-name">Saint Jacques com Couve-Flor</h3>
+                <p class="menu-item-desc">Vieira Saint Jacques selada, purê sedoso de couve-flor com amêndoas, ovas de tobiko e espuma de alho negro.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 235</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sobremesas -->
+        <div class="menu-section" data-catéegory="sobremesas">
+          <div class="menu-section-title">
+            <h2>Sobre<em>mesas</em></h2>
+            <div class="menu-section-line"></div>
+          </div>
+
+          <div class="menu-grid">
+            <div class="menu-item-card reveal">
+              <img src="assets/images/food3.png" alt="Coulant" class="menu-item-img" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-veg">Vegetariano</span><span class="tag tag-chef">Chef's Pick</span></div>
+                <h3 class="menu-item-name">Coulant de Chocolate 72% & Ouro</h3>
+                <p class="menu-item-desc">Servido com sorvete de baunilha de Madagascar, coulis de framboesa fresca e folha de ouro 24k.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 85</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-1">
+              <img src="assets/images/food1.png" alt="Mil-folhas" class="menu-item-img" style="object-position: top" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-new">Novo</span></div>
+                <h3 class="menu-item-name">Mil-folhas com Caramelo de Flor de Sal</h3>
+                <p class="menu-item-desc">Folhas crocantes de massa folhada, creme pâtissière de baunilha, caramelo salgado e nougatéine de amêndoas.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 75</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-item-card reveal reveal-delay-2">
+              <img src="assets/images/food2.png" alt="Sorvete" class="menu-item-img" style="object-position: center" />
+              <div class="menu-item-body">
+                <div class="menu-item-tags"><span class="tag tag-veg">Vegetariano</span></div>
+                <h3 class="menu-item-name">Trio de Sorvetes Artesanais</h3>
+                <p class="menu-item-desc">Seleção diária de sorvetes e sorbets artesanais, servidos com tuile de amêndoa e calda de frutas vermelhas.</p>
+                <div class="menu-item-footer">
+                  <span class="menu-item-price">R$ 60</span>
+                  <button class="add-btn">+ Adicionar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /menu-content -->
+
+      <!-- Footer -->
+      <footer>
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand-name">LU<span>M</span>IRE</div>
+            <div class="footer-brand-tagline">L'art de bien manger</div>
+            <div class="footer-social">
+              <a href="#" class="social-link">"</a>
+              <a href="#" class="social-link">in</a>
+              <a href="#" class="social-link">}</a>
+              <a href="#" class="social-link"></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navegação</h4>
+            <ul>
+              <li><a href="index.html">Início</a></li>
+              <li><a href="menu.html">Cardápio</a></li>
+              <li><a href="about.html">Nossa História</a></li>
+              <li><a href="contact.html">Reservas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Horários</h4>
+            <ul>
+              <li><a href="#">SegSex: 12h15h</a></li>
+              <li><a href="#">SegSáb: 19h23h30</a></li>
+              <li><a href="#">Dom: 12h17h</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contato</h4>
+            <ul>
+              <li><a href="tel:+551132425060">+55 11 3242-5060</a></li>
+              <li><a href="mailto:reservas@lumiere.com.br">reservas@lumiere.com.br</a></li>
+              <li><a href="#">Av. Europa, 218  SP</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2024 <span>Luiz Gusto</span>. Todos os direitos reservados.</p>
+          <p class="footer-copy">Feito com <span>✹</span> e paixão</p>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="main.js" type="module"></script>
+<!-- Toggles -->
+<div class="toggles-container">
+  <button id="theme-toggle" class="toggle-btn" aria-label="Toggle Theme" title="Trocar Tema Escuro/Claro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  </button>
+  <button id="cursor-toggle" class="toggle-btn" aria-label="Toggle Cursor" title="Trocar Cursor para Garfo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-cursor"><path d="M4 4l16 5.33-7.23 2-2 7.23L4 4z"></path></svg>
+  </button>
+</div>
+</body>
+</html>
+

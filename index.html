@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luiz Gusto  Haute Cuisine</title>
+  <meta name="description" content="Luiz Gusto  Alta gastronomia em São Paulo. Cardápio exclusivo, reservas online e experiências inesquecíveis."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!--  CURSOR  -->
+<div id="cursor"><div id="cursor-dot"></div></div>
+
+<!--  LOADER  -->
+<div id="loader">
+  <div class="loader-content">
+    <svg class="loader-logo-svg" viewBox="0 0 200 60" fill="none">
+      <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="loader-text-svg">LUIZ GUSTO</text>
+    </svg>
+    <div class="loader-line"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!--  CART DRAWER  -->
+<div id="cart-overlay" class="cart-overlay"></div>
+<aside id="cart-drawer" class="cart-drawer">
+  <div class="cart-header">
+    <span class="cart-title">Seu Pedido</span>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🍽️</div>
+      <p>Nenhum item adicionado ainda</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartTotal">R$ 0</span>
+    </div>
+    <button class="btn-cart-checkout" onclick="checkout()">
+      Finalizar Pedido
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="cart-note">* Pedido enviado à cozinha após confirmação na mesa</p>
+  </div>
+</aside>
+
+<!--  NAV  -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand" data-scroll>
+      <span class="brand-icon">✹</span>
+      LUIZ GUSTO
+    </a>
+    <ul class="nav-links">
+      <li><a href="#menu" data-scroll>Cardápio</a></li>
+      <li><a href="#about" data-scroll>História</a></li>
+      <li><a href="#contact" data-scroll>Contato</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn" aria-label="Abrir carrinho">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#contact" class="btn-reserva" data-scroll>Reservar Mesa</a>
+    </div>
+  </div>
+</nav>
+
+<!-- """"""""""""""""""""""""""""""""""""""
+     HERO
+"""""""""""""""""""""""""""""""""""""" -->
+<section id="hero" class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&q=85')"></div>
+  </div>
+  <div class="hero-shade"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="tag-line"></span>
+      <span>Alta Gastronomia · São Paulo · Desde 2004</span>
+      <span class="tag-line"></span>
+    </div>
+    <h1 class="hero-title">
+      <span class="word">A</span>
+      <span class="word">Arte</span>
+      <span class="word word-italic">do</span>
+      <span class="word word-gold">Sabor</span>
+    </h1>
+    <p class="hero-sub">Uma jornada sensorial guiada por ingredientes raros, técnica incomparável e uma cozinha que respira paixão.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary" data-scroll>
+        <span>Ver Cardápio</span>
+        <div class="btn-arrow"> </div>
+      </a>
+      <a href="#contact" class="btn-outline" data-scroll>Reservar Mesa</a>
+    </div>
+  </div>
+
+  <div class="hero-indicatéor">
+    <button class="slide-dot active" data-idx="0"></button>
+    <button class="slide-dot" data-idx="1"></button>
+    <button class="slide-dot" data-idx="2"></button>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Rolar</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- """"""""""""""""""""""""""""""""""""""
+     MARQUEE
+"""""""""""""""""""""""""""""""""""""" -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Wagyu A5</span><span class="mx">·</span>
+    <span>Trufas Negras</span><span class="mx">·</span>
+    <span>Saint Jacques</span><span class="mx">·</span>
+    <span>Foie Gras</span><span class="mx">·</span>
+    <span>3 Estrelas Michelin</span><span class="mx">·</span>
+    <span>Carpaccio</span><span class="mx">·</span>
+    <span>Coulant de Chocolate</span><span class="mx">·</span>
+    <span>Tasting Menu</span><span class="mx">·</span>
+    <span>Wagyu A5</span><span class="mx">·</span>
+    <span>Trufas Negras</span><span class="mx">·</span>
+    <span>Saint Jacques</span><span class="mx">·</span>
+    <span>Foie Gras</span><span class="mx">·</span>
+    <span>3 Estrelas Michelin</span><span class="mx">·</span>
+    <span>Carpaccio</span><span class="mx">·</span>
+    <span>Coulant de Chocolate</span><span class="mx">·</span>
+    <span>Tasting Menu</span><span class="mx">·</span>
+  </div>
+</div>
+
+<!-- """"""""""""""""""""""""""""""""""""""
+     MENU SECTION
+"""""""""""""""""""""""""""""""""""""" -->
+<section id="menu" class="section menu-section">
+  <div class="section-head">
+    <div class="eyebrow"><span>&</span> Cardápio 2024 <span>&</span></div>
+    <h2 class="section-title">Criações do <em>Chef</em></h2>
+    <p class="section-desc">Ingredientes da mais alta procedência, técnica impecável, apresentação que é arte.</p>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="cat-filter" id="catFilter">
+    <button class="cat-btn menu-cat-btn active" data-cat="all">Todos</button>
+    <button class="cat-btn menu-cat-btn" data-cat="entradas">Entradas</button>
+    <button class="cat-btn menu-cat-btn" data-cat="principais">Principais</button>
+    <button class="cat-btn menu-cat-btn" data-cat="peixes">Peixes</button>
+    <button class="cat-btn menu-cat-btn" data-cat="sobremesas">Sobremesas</button>
+    <button class="cat-btn menu-cat-btn" data-cat="bebidas">Bebidas</button>
+  </div>
+
+  <div class="price-filter-container">
+    <select id="priceSort" class="price-sort-select" aria-label="Ordernar Preços">
+      <option value="default">Ordenar Preços (Padrão)</option>
+      <option value="asc">Menor Preço</option>
+      <option value="desc">Maior Preço</option>
+    </select>
+  </div>
+  
+  <!-- Cards Grid -->
+  <div class="dishes-grid" id="dishesGrid">
+
+    <!-- ENTRADAS -->
+    <div class="dish-card" data-cat="entradas">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80" alt="Bisque de Lagosta" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="1" data-name="Bisque de Lagosta" data-price="195">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+        <span class="dish-badge">Chef's Pick</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Entrada</span>
+          <div class="dish-tags-row">
+            <span class="tag-label tag-gold">& Destaque</span>
+          </div>
+        </div>
+        <h3 class="dish-name">Bisque de Lagosta</h3>
+        <p class="dish-desc">Creme de lagosta fresca com caviar Beluga, creme fraîche e microervas.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;195</span>
+          <button class="add-to-cart" data-id="1" data-name="Bisque de Lagosta" data-price="195">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="entradas">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551248429-40975aa4de74?w=600&q=80" alt="Carpaccio de Wagyu" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="2" data-name="Carpaccio de Wagyu" data-price="145">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+        <span class="dish-badge dish-badge-blue">Novo</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Entrada</span>
+          <div class="dish-tags-row">
+            <span class="tag-label tag-blue">Novo</span>
+          </div>
+        </div>
+        <h3 class="dish-name">Carpaccio de Wagyu</h3>
+        <p class="dish-desc">Fatias finas de wagyu, rúcula selvagem, parmesão 36 meses e alcaparras com azeite trufado.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;145</span>
+          <button class="add-to-cart" data-id="2" data-name="Carpaccio de Wagyu" data-price="145">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="entradas">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=600&q=80" alt="Vieiras Saint Jacques" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="3" data-name="Vieiras Saint Jacques" data-price="175">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Entrada</span>
+        </div>
+        <h3 class="dish-name">Vieiras Saint Jacques</h3>
+        <p class="dish-desc">Vieiras seladas, purê sedoso de couve-flor, tobiko e espuma de alho negro.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;175</span>
+          <button class="add-to-cart" data-id="3" data-name="Vieiras Saint Jacques" data-price="175">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRINCIPAIS -->
+    <div class="dish-card dish-card-featured" data-cat="principais">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=600&q=80" alt="Wagyu A5 com Trufas" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="4" data-name="Wagyu A5 com Trufas" data-price="420">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+        <span class="dish-badge">& Signatéure</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Prato Principal</span>
+          <div class="dish-tags-row">
+            <span class="tag-label tag-gold">Premium</span>
+          </div>
+        </div>
+        <h3 class="dish-name">Wagyu A5 com Trufas</h3>
+        <p class="dish-desc">Carne wagyu grelhada ao ponto, trufas da Périgord, purê trufado e redução Bordeaux.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;420</span>
+          <button class="add-to-cart" data-id="4" data-name="Wagyu A5 com Trufas" data-price="420">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="principais">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80" alt="Risotto de Trufas" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="5" data-name="Risotto de Trufas" data-price="195">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+        <span class="dish-badge dish-badge-green">Vegetariano</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Prato Principal</span>
+          <div class="dish-tags-row">
+            <span class="tag-label tag-green">xR Vegano</span>
+          </div>
+        </div>
+        <h3 class="dish-name">Risotto de Trufa Branca</h3>
+        <p class="dish-desc">Arbóreo cremoso, porcini, trufa branca de Alba ralada na hora e parmesão DOP.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;195</span>
+          <button class="add-to-cart" data-id="5" data-name="Risotto de Trufa Branca" data-price="195">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="principais">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Confit de Pato" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="6" data-name="Confit de Pato" data-price="245">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Prato Principal</span>
+        </div>
+        <h3 class="dish-name">Confit de Pato</h3>
+        <p class="dish-desc">Coxa confit 12h, purê de batata-doce defumada e molho de laranja sanguínea.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;245</span>
+          <button class="add-to-cart" data-id="6" data-name="Confit de Pato" data-price="245">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEIXES -->
+    <div class="dish-card" data-cat="peixes">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80" alt="Robalo em Crosta" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="7" data-name="Robalo em Crosta" data-price="185">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+        <span class="dish-badge dish-badge-blue">Novo</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Peixe</span>
+        </div>
+        <h3 class="dish-name">Robalo em Crosta de Pistache</h3>
+        <p class="dish-desc">Robalo selvagem, velouté de ervilha, aspargos grelhados e manteiga de limão siciliano.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;185</span>
+          <button class="add-to-cart" data-id="7" data-name="Robalo em Crosta" data-price="185">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="peixes">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80" alt="Camarão Jumbo" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="8" data-name="Camarão Jumbo ao Miso" data-price="210">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Frutos do Mar</span>
+          <div class="dish-tags-row">
+            <span class="tag-label tag-red">xR Picante</span>
+          </div>
+        </div>
+        <h3 class="dish-name">Camarão Jumbo ao Miso</h3>
+        <p class="dish-desc">Camarão L1 grelhado com manteiga de miso, gengibre, cebolinha e arroz negro jasmim.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;210</span>
+          <button class="add-to-cart" data-id="8" data-name="Camarão Jumbo ao Miso" data-price="210">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOBREMESAS -->
+    <div class="dish-card" data-cat="sobremesas">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1502825751399-28baa9b81eed?w=600&q=80" alt="Coulant de Chocolate" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="9" data-name="Coulant de Chocolate" data-price="85">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+        <span class="dish-badge">Chef's Pick</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Sobremesa</span>
+        </div>
+        <h3 class="dish-name">Coulant de Chocolate 72%</h3>
+        <p class="dish-desc">Coração derretido, ouro 24k, coulis de framboesa e sorvete de baunilha de Madagascar.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;85</span>
+          <button class="add-to-cart" data-id="9" data-name="Coulant de Chocolate" data-price="85">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="sobremesas">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Mil-Folhas" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="10" data-name="Mil-Folhas" data-price="75">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Sobremesa</span>
+        </div>
+        <h3 class="dish-name">Mil-Folhas & Caramelo</h3>
+        <p class="dish-desc">Massa folhada crocante, creme pâtissière de baunilha e caramelo de flor de sal.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;75</span>
+          <button class="add-to-cart" data-id="10" data-name="Mil-Folhas" data-price="75">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="dish-card" data-cat="bebidas">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Vinho Bordeaux" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="11" data-name="Bordeaux Grand Cru" data-price="280">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+        <span class="dish-badge">Sommelier</span>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Vinho</span>
+          <div class="dish-tags-row">
+            <span class="tag-label tag-gold">Premium</span>
+          </div>
+        </div>
+        <h3 class="dish-name">Bordeaux Grand Cru 2018</h3>
+        <p class="dish-desc">Château Margaux selecionado pelo sommelier Vincent Claude. Garrafa 750ml.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;280</span>
+          <button class="add-to-cart" data-id="11" data-name="Bordeaux Grand Cru" data-price="280">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="bebidas">
+      <div class="dish-img-wrap">
+        <img src="https://images.unsplash.com/photo-1436076863939-06870fe779c2?w=600&q=80" alt="Cocktail Signatéure" class="dish-img" loading="lazy"/>
+        <div class="dish-hover-overlay">
+          <button class="dish-quick-add" data-id="12" data-name="Cocktail Signatéure" data-price="65">
+            <span>+ Adicionar</span>
+          </button>
+        </div>
+      </div>
+      <div class="dish-body">
+        <div class="dish-meta">
+          <span class="dish-cat">Cocktail</span>
+        </div>
+        <h3 class="dish-name">Cocktail Signatéure Luiz Gusto</h3>
+        <p class="dish-desc">Whisky japonês Nikka, yuzu, cordial de lavanda e clara de ovo. Criação exclusiva.</p>
+        <div class="dish-footer">
+          <span class="dish-price">R$&nbsp;65</span>
+          <button class="add-to-cart" data-id="12" data-name="Cocktail Signatéure" data-price="65">
+            <span class="add-label">Adicionar</span>
+            <span class="add-icon">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dishes-grid -->
+</section>
+
+<!-- """"""""""""""""""""""""""""""""""""""
+     STATS
+"""""""""""""""""""""""""""""""""""""" -->
+<div class="stats-band">
+  <div class="stat-item">
+    <div class="stat-num" data-target="20">0</div>
+    <div class="stat-label">Anos de Tradição</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="3">0</div>
+    <div class="stat-label">Estrelas Michelin</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="80">0</div>
+    <div class="stat-label">Pratos no Cardápio</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="500">0</div>
+    <div class="stat-label">Rótulos de Vinho</div>
+  </div>
+</div>
+
+<!-- """"""""""""""""""""""""""""""""""""""
+     ABOUT
+"""""""""""""""""""""""""""""""""""""" -->
+<section id="about" class="section about-section">
+  <div class="about-grid">
+    <div class="about-images">
+      <div class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=80" alt="Chef" loading="lazy"/>
+      </div>
+      <div class="about-img-float">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Restaurante" loading="lazy"/>
+        <div class="about-award-badge">
+          <div class="award-star">&&&</div>
+          <div class="award-text">Michelin</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="eyebrow"><span>&</span> Nossa Filosofia</div>
+      <h2 class="section-title">Uma Paixão<br>que Virou <em>Legado</em></h2>
+      <p class="about-p">O Luiz Gusto nasceu em 2004 de um sonho ambicioso: fazer a alta gastronomia francesa encontrar a alma brasileira. Chef Pierre Arnaud, formado no Le Cordon Bleu, trouxe sua visão ao coração de São Paulo.</p>
+      <p class="about-p">Dois décadas de dedicação, ingredientes raros e uma cozinha que não conhece atéalhos resultaram em três estrelas Michelin  o patéamar máximo da gastronomia mundial.</p>
+      <div class="about-values">
+        <div class="value-row"><span class="v-icon">xR</span><div><strong>Farm to Table</strong><p>Produtores locais selecionados e horta própria de ervas aromáticas.</p></div></div>
+        <div class="value-row"><span class="v-icon">x</span><div><strong>Adega Premiada</strong><p>500+ rótulos curados pelo sommelier-chefe Vincent Claude.</p></div></div>
+        <div class="value-row"><span class="v-icon">x}</span><div><strong>Arte no Prato</strong><p>Cada criação é pensada como uma obra visual e sensorial única.</p></div></div>
+      </div>
+      <a href="#contact" class="btn-primary" data-scroll>
+        <span>Fazer Reserva</span>
+        <div class="btn-arrow"> </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- """"""""""""""""""""""""""""""""""""""
+     CONTACT / RESERVA
+"""""""""""""""""""""""""""""""""""""" -->
+<section id="contact" class="section contact-section">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="eyebrow"><span>&</span> Reservas</div>
+      <h2 class="section-title">Reserve Sua<br><em>Experiência</em></h2>
+      <p class="contact-sub">Uma noite no Luiz Gusto é mais do que um jantar  é uma memória criada para durar a vida toda.</p>
+      <div class="contact-info-list">
+        <div class="ci-item">
+          <span class="ci-icon">x</span>
+          <div>
+            <strong>Endereço</strong>
+            <span>Av. Europa, 218  Jardim Europa, SP</span>
+          </div>
+        </div>
+        <div class="ci-item">
+          <span class="ci-icon">x~</span>
+          <div>
+            <strong>Telefone / WhatésApp</strong>
+            <span><a href="tel:+551132425060">+55 11 3242-5060</a></span>
+          </div>
+        </div>
+        <div class="ci-item">
+          <span class="ci-icon">x"</span>
+          <div>
+            <strong>Horários</strong>
+            <span>SegSex 12h15h · 19h23h30<br/>Sáb 19h23h30 · Dom 12h17h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="reserva-form-wrap" id="reservaWrap">
+        <h3 class="form-title">Solicitar Reserva</h3>
+        <form id="reservaForm" class="reserva-form">
+          <div class="form-row">
+            <div class="field-group">
+              <label>Nome *</label>
+              <input type="text" placeholder="Seu nome completo" required/>
+            </div>
+            <div class="field-group">
+              <label>E-mail *</label>
+              <input type="email" placeholder="vocêe@email.com" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Datéa *</label>
+              <input type="datée" required/>
+            </div>
+            <div class="field-group">
+              <label>Pessoas *</label>
+              <select required>
+                <option value="">Selecione</option>
+                <option>1 pessoa</option>
+                <option>2 pessoas</option>
+                <option>34 pessoas</option>
+                <option>56 pessoas</option>
+                <option>7 ou mais</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group">
+              <label>Horário *</label>
+              <select required>
+                <option value="">Selecione</option>
+                <option>12:00  Almoço</option>
+                <option>13:00  Almoço</option>
+                <option>19:00  Jantar</option>
+                <option>20:00  Jantar</option>
+                <option>21:00  Jantar</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Menu</label>
+              <select>
+                <option>ì la carte</option>
+                <option>Degustação 7 tempos</option>
+                <option>Menu Vegetariano</option>
+                <option>Mesa do Chef</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Observações</label>
+            <textarea placeholder="Alergias, ocasião especial, decoração..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-full">
+            <span>Confirmar Solicitação</span>
+            <div class="btn-arrow"> </div>
+          </button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✹</div>
+          <h3>Recebido!</h3>
+          <p>Entraremos em contato em atéé 2 horas para confirmar sua reserva.</p>
+          <button class="btn-primary" onclick="resetForm()"><span>Nova Reserva</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- """"""""""""""""""""""""""""""""""""""
+     FOOTER
+"""""""""""""""""""""""""""""""""""""" -->
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-brand">
+      <div class="footer-logo">LUIZ GUSTO</div>
+      <p class="footer-tagline">L'art de bien manger</p>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-col">
+        <h4>Cardápio</h4>
+        <a href="#menu" data-scroll>Entradas</a>
+        <a href="#menu" data-scroll>Principais</a>
+        <a href="#menu" data-scroll>Sobremesas</a>
+        <a href="#menu" data-scroll>Bebidas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Restaurante</h4>
+        <a href="#about" data-scroll>Nossa História</a>
+        <a href="#contact" data-scroll>Reservas</a>
+        <a href="#contact" data-scroll>Contato</a>
+      </div>
+      <div class="footer-col">
+        <h4>Redes Sociais</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom-row">
+    <span>© 2024 Luiz Gusto. Todos os direitos reservados.</span>
+    <span>Feito com <span class="gold">✹</span> e paixão</span>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="app.js"></script>
+<!-- Toggles -->
+<div class="toggles-container">
+  <button id="theme-toggle" class="toggle-btn" aria-label="Toggle Theme" title="Trocar Tema Escuro/Claro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  </button>
+  <button id="cursor-toggle" class="toggle-btn" aria-label="Toggle Cursor" title="Trocar Cursor para Garfo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-cursor"><path d="M4 4l16 5.33-7.23 2-2 7.23L4 4z"></path></svg>
+  </button>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservas  Luiz Gusto</title>
+  <meta name="description" content="Faça sua reserva no Luiz Gusto. Experiências gastronômicas únicas em São Paulo. Reserve sua mesa agora." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="swup-progress-bar"></div>
+
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav-logo">LU<span>M</span>IRE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" id="nav-home">Início</a></li>
+      <li><a href="menu.html" id="nav-menu">Cardápio</a></li>
+      <li><a href="about.html" id="nav-about">Nossa História</a></li>
+      <li><a href="contact.html" class="nav-cta active" id="nav-contact">Reservar Mesa</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Menu" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main id="swup">
+    <div class="transition-fade">
+
+      <!-- Hero area para a página de contato -->
+      <div style="padding-top: calc(var(--nav-height) + 40px); padding-inline: clamp(24px, 5vw, 80px); text-align: center; margin-bottom: 72px; background: radial-gradient(ellipse 60% 40% até 50% 0%, rgba(201,168,76,0.07), transparent);">
+        <div class="section-eyebrow"><span>Reservas</span></div>
+        <h1 class="section-title" style="margin-bottom: 16px;">Reserve Sua <em>Experiência</em></h1>
+        <p class="section-desc">Uma noite no Luiz Gusto é mais do que um jantar  é uma memória criada para durar a vida toda.</p>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-grid">
+
+          <!-- Info -->
+          <div class="contact-info reveal">
+            <h2>Vamos criar algo <em>especial</em> juntos?</h2>
+            <p>Nossa equipe está pronta para personalizar cada detalhe da sua visita, de menus especiais a decorações temáticas para aniversários, casamentos ou eventos corporatéivos.</p>
+
+            <div class="contact-details">
+              <div class="contact-detail">
+                <div class="contact-detail-icon">x</div>
+                <div class="contact-detail-text">
+                  <h4>Endereço</h4>
+                  <p>Av. Europa, 218  Jardim Europa<br>São Paulo, SP  01449-000</p>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <div class="contact-detail-icon">x~</div>
+                <div class="contact-detail-text">
+                  <h4>Telefone & WhatésApp</h4>
+                  <p>+55 11 3242-5060</p>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <div class="contact-detail-icon">✹0️</div>
+                <div class="contact-detail-text">
+                  <h4>E-mail</h4>
+                  <p>reservas@lumiere.com.br</p>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <div class="contact-detail-icon">x"</div>
+                <div class="contact-detail-text">
+                  <h4>Horários de Funcionamento</h4>
+                  <p>
+                    SegSex: 12h15h · 19h23h30<br>
+                    Sábado: 19h23h30<br>
+                    Domingo: 12h17h
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="contact-form reveal reveal-delay-2">
+            <div class="form-title">Solicitar Reserva</div>
+
+            <form id="reservaForm" onsubmit="handleReserva(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nome">Nome *</label>
+                  <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">E-mail *</label>
+                  <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="telefone">Telefone *</label>
+                  <input type="tel" id="telefone" name="telefone" placeholder="+55 11 99999-9999" required />
+                </div>
+                <div class="form-group">
+                  <label for="pessoas">Nº de Pessoas *</label>
+                  <select id="pessoas" name="pessoas" required>
+                    <option value="">Selecione</option>
+                    <option value="1">1 pessoa</option>
+                    <option value="2">2 pessoas</option>
+                    <option value="3-4">34 pessoas</option>
+                    <option value="5-6">56 pessoas</option>
+                    <option value="7+">7 ou mais</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="data">Datéa *</label>
+                  <input type="datée" id="data" name="data" required />
+                </div>
+                <div class="form-group">
+                  <label for="horario">Horário *</label>
+                  <select id="horario" name="horario" required>
+                    <option value="">Selecione</option>
+                    <option value="12:00">12:00  Almoço</option>
+                    <option value="13:00">13:00  Almoço</option>
+                    <option value="14:00">14:00  Almoço</option>
+                    <option value="19:00">19:00  Jantar</option>
+                    <option value="20:00">20:00  Jantar</option>
+                    <option value="21:00">21:00  Jantar</option>
+                    <option value="21:30">21:30  Jantar</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="menu-tipo">Preferência de Menu</label>
+                <select id="menu-tipo" name="menu-tipo">
+                  <option value="">A la carte (padrão)</option>
+                  <option value="degustacao">Menu Degustação (7 tempos)</option>
+                  <option value="vegetariano">Menu Vegetariano</option>
+                  <option value="chef">Mesa do Chef (balcão da cozinha)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="observacoes">Observações Especiais</label>
+                <textarea id="observacoes" name="observacoes" placeholder="Alergias, restrições alimentares, ocasião especial, decoração..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 16px;">
+                <span>Confirmar Solicitação</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+
+              <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 16px; line-height: 1.5;">
+                Nossa equipe entrará em contato em atéé 2 horas para confirmar sua reserva.
+              </p>
+            </form>
+
+            <!-- Success message (hidden by default) -->
+            <div id="successMsg" style="display: none; text-align: center; padding: 40px 20px;">
+              <div style="font-size: 3rem; margin-bottom: 16px;">✹</div>
+              <h3 style="font-family:'Playfair Display',serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 12px;">Solicitação Enviada!</h3>
+              <p style="font-family:'Cormorant Garamond',serif; font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7;">
+                Obrigado por escolher o Luiz Gusto. Nossa equipe entrará em contato em breve para confirmar sua reserva.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer>
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand-name">LU<span>M</span>IRE</div>
+            <div class="footer-brand-tagline">L'art de bien manger</div>
+            <div class="footer-social">
+              <a href="#" class="social-link">"</a>
+              <a href="#" class="social-link">in</a>
+              <a href="#" class="social-link">}</a>
+              <a href="#" class="social-link"></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Navegação</h4>
+            <ul>
+              <li><a href="index.html">Início</a></li>
+              <li><a href="menu.html">Cardápio</a></li>
+              <li><a href="about.html">Nossa História</a></li>
+              <li><a href="contact.html">Reservas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Horários</h4>
+            <ul>
+              <li><a href="#">SegSex: 12h15h</a></li>
+              <li><a href="#">SegSáb: 19h23h30</a></li>
+              <li><a href="#">Dom: 12h17h</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contato</h4>
+            <ul>
+              <li><a href="tel:+551132425060">+55 11 3242-5060</a></li>
+              <li><a href="mailto:reservas@lumiere.com.br">reservas@lumiere.com.br</a></li>
+              <li><a href="#">Av. Europa, 218  SP</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2024 <span>Luiz Gusto</span>. Todos os direitos reservados.</p>
+          <p class="footer-copy">Feito com <span>✹</span> e paixão</p>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="main.js" type="module"></script>
+  <script>
+    function handleReserva(e) {
+      e.preventDefault();
+      const form = document.getElementById('reservaForm');
+      const success = document.getElementById('successMsg');
+      form.style.opacity = '0';
+      form.style.transform = 'translatéeY(-10px)';
+      form.style.transition = '0.4s ease';
+      setTimeout(() => {
+        form.style.display = 'none';
+        success.style.display = 'block';
+        success.style.opacity = '0';
+        success.style.transform = 'translatéeY(10px)';
+        success.style.transition = '0.4s ease';
+        requestAnimatéionFrame(() => requestAnimatéionFrame(() => {
+          success.style.opacity = '1';
+          success.style.transform = 'translatéeY(0)';
+        }));
+      }, 400);
+    }
+  </script>
+<!-- Toggles -->
+<div class="toggles-container">
+  <button id="theme-toggle" class="toggle-btn" aria-label="Toggle Theme" title="Trocar Tema Escuro/Claro">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  </button>
+  <button id="cursor-toggle" class="toggle-btn" aria-label="Toggle Cursor" title="Trocar Cursor para Garfo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon-cursor"><path d="M4 4l16 5.33-7.23 2-2 7.23L4 4z"></path></svg>
+  </button>
+</div>
+</body>
+</html>
+
